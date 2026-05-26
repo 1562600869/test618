@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>共享单词本</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 共享单词本</h1>
+            <p class="subtitle">和朋友一起积累词汇</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="list">单词列表</button>
+            <button class="tab-btn" data-tab="add">添加单词</button>
+            <button class="tab-btn" data-tab="quiz">快速测试</button>
+        </nav>
+
+        <section id="list" class="tab-content active">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="搜索单词或释义...">
+                <button onclick="searchWords()">搜索</button>
+            </div>
+            <div id="wordList" class="word-list"></div>
+        </section>
+
+        <section id="add" class="tab-content">
+            <form id="addForm" class="add-form">
+                <div class="form-group">
+                    <label>单词 *</label>
+                    <input type="text" id="wordInput" required placeholder="例如: serendipity">
+                </div>
+                <div class="form-group">
+                    <label>释义 *</label>
+                    <textarea id="meaningInput" required placeholder="例如: 意外发现珍奇事物的本领"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>例句 (可选)</label>
+                    <textarea id="exampleInput" placeholder="例如: They found each other by pure serendipity."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>你的昵称 *</label>
+                    <input type="text" id="addedByInput" required placeholder="输入你的昵称">
+                </div>
+                <button type="submit" class="submit-btn">添加单词</button>
+            </form>
+        </section>
+
+        <section id="quiz" class="tab-content">
+            <div class="quiz-container">
+                <div class="flashcard" id="flashcard" onclick="flipCard()">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <h2 id="quizWord">点击开始</h2>
+                            <p class="hint">点击卡片查看释义</p>
+                        </div>
+                        <div class="flashcard-back">
+                            <h3 id="quizMeaning"></h3>
+                            <p id="quizExample" class="example"></p>
+                            <p class="added-by" id="quizAddedBy"></p>
+                        </div>
+                    </div>
+                </div>
+                <button class="next-btn" onclick="nextQuiz()">下一个单词</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
